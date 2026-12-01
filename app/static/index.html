@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>TouchCast Remote</title>
+</head>
+<body>
+  <!-- PIN Pairing Overlay -->
+  <div id="authOverlay" class="auth-overlay hidden">
+    <div class="auth-card">
+      <div class="brand-badge">TouchCast Live</div>
+      <h1 id="hostTitle">Connect to Laptop</h1>
+      <p class="auth-sub">Enter the 4-digit pairing PIN shown on your laptop screen.</p>
+      <form id="pinForm" class="pin-form">
+        <input
+          id="pinInput"
+          class="pin-input"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="8"
+          placeholder="••••"
+          required
+        />
+        <button type="submit" class="primary-btn">Mirror &amp; Control Laptop</button>
+      </form>
+      <p id="authError" class="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- Live Mirror Canvas -->
+  <div id="stage" class="stage">
+    <canvas id="screenCanvas"></canvas>
+    <div id="fxLayer"></div>
+  </div>
+
+  <!-- Top Telemetry HUD -->
+  <div class="hud-top">
+    <div id="statusPill" class="status-pill">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Connecting…</span>
+    </div>
+    <button id="resetZoomBtn" class="zoom-chip hidden" type="button">1× Reset Zoom</button>
+  </div>
+
+  <!-- Virtual Keyboard & Shortcuts Drawer -->
+  <div id="kbDrawer" class="kb-drawer hidden">
+    <div class="kb-input-row">
+      <input
+        id="kbInput"
+        class="kb-input"
+        type="text"
+        placeholder="Type text directly onto laptop…"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <button id="kbSendBtn" class="kb-send-btn" type="button">Enter ↵</button>
+    </div>
+    <div class="kb-chips">
+      <button class="key-chip" data-key="BACKSPACE">⌫ Back</button>
+      <button class="key-chip" data-key="ESC">Esc</button>
+      <button class="key-chip" data-key="TAB">Tab</button>
+      <button class="key-chip" data-key="WIN">⊞ Win</button>
+      <button class="key-chip" data-hotkey="ALT,TAB">Alt+Tab</button>
+      <button class="key-chip" data-hotkey="CTRL,C">Ctrl+C</button>
+      <button class="key-chip" data-hotkey="CTRL,V">Ctrl+V</button>
+      <button class="key-chip" data-hotkey="CTRL,Z">Ctrl+Z</button>
+      <button class="key-chip" data-hotkey="CTRL,W">Ctrl+W</button>
+      <button class="key-chip" data-hotkey="WIN,D">Desktop</button>
+      <button class="key-chip" data-key="LEFT">←</button>
+      <button class="key-chip" data-key="UP">↑</button>
+      <button class="key-chip" data-key="DOWN">↓</button>
+      <button class="key-chip" data-key="RIGHT">→</button>
+      <button class="key-chip" data-key="DELETE">Del</button>
+      <button class="key-chip" data-key="VOLUME_DOWN">Vol-</button>
+      <button class="key-chip" data-key="VOLUME_UP">Vol+</button>
+      <button class="key-chip" data-key="MEDIA_PLAY_PAUSE">⏯</button>
+    </div>
+  </div>
+
+  <!-- Display & Stream Settings Sheet -->
+  <div id="settingsSheet" class="sheet hidden">
+    <div class="sheet-header">
+      <h2>Display &amp; Touch Settings</h2>
+      <button id="closeSheetBtn" class="sheet-close" type="button">Done</button>
+    </div>
+    <div class="sheet-section">
+      <span class="sheet-label">Display Screen</span>
+      <div id="monitorButtons" class="seg-row"></div>
+    </div>
+    <div class="sheet-section">
+      <span class="sheet-label">Stream Quality</span>
+      <div id="qualityButtons" class="seg-row">
+        <button class="seg-btn" data-preset="ultra_fast" type="button">Ultra Fast</button>
+        <button class="seg-btn active" data-preset="balanced" type="button">Balanced</button>
+        <button class="seg-btn" data-preset="crisp" type="button">Crisp HD</button>
+      </div>
+    </div>
+    <div class="sheet-section">
+      <span class="sheet-label">Touch Gestures</span>
+      <p class="gesture-guide">
+        <strong>Tap:</strong> Left Click &nbsp;·&nbsp;
+        <strong>Double-Tap:</strong> Double Click &nbsp;·&nbsp;
+        <strong>Hold / 2-Finger Tap:</strong> Right Click &nbsp;·&nbsp;
+        <strong>Slide:</strong> Drag (Touch) or Move (Trackpad) &nbsp;·&nbsp;
+        <strong>2-Finger Slide:</strong> Scroll &nbsp;·&nbsp;
+        <strong>Pinch:</strong> Zoom
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Control Dock -->
+  <div id="dock" class="dock">
+    <button id="modeBtn" class="dock-btn active" type="button">👆 Direct Touch</button>
+    <button id="rClickBtn" class="dock-btn" type="button">Right Click</button>
+    <button id="dblClickBtn" class="dock-btn" type="button">2× Click</button>
+    <button id="kbBtn" class="dock-btn" type="button">⌨ Keyboard</button>
+    <button id="settingsBtn" class="dock-btn" type="button">⚙ Display</button>
+    <button id="fsBtn" class="dock-btn" type="button">⛶ Full</button>
+    <button id="hideDockBtn" class="dock-btn" type="button">✕ Hide</button>
+  </div>
+
+  <button id="restoreDockBtn" class="dock-restore hidden" type="button">Controls ▲</button>
+
+  <script src="/app.js"></script>
+</body>
+</html>

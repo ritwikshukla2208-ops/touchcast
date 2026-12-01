@@ -1,0 +1,31 @@
+TOUCHCAST - THIRD-PARTY OPEN-SOURCE NOTICES
+
+TouchCast incorporates or depends on the following open-source projects:
+
+1. Python (https://www.python.org/)
+   License: Python Software Foundation License (PSF-2.0)
+
+2. aiohttp (https://docs.aiohttp.org/)
+   License: Apache License 2.0
+
+3. python-mss (https://github.com/BoboTiG/python-mss)
+   License: MIT License
+
+4. NumPy (https://numpy.org/)
+   License: BSD 3-Clause License
+
+5. OpenCV / opencv-python-headless (https://opencv.org/)
+   License: Apache License 2.0
+
+6. Pillow (https://python-pillow.org/)
+   License: MIT-CMU License
+
+7. python-qrcode (https://github.com/lincolnloop/python-qrcode)
+   License: BSD 3-Clause License
+
+8. PyInstaller (https://pyinstaller.org/) - Used to package Windows executables
+   License: GPLv2 with Bootloader Exception (permits distributing standalone
+   non-GPL executables bundled by PyInstaller)
+
+Full license texts for Python packages are available in their respective
+upstream repositories.

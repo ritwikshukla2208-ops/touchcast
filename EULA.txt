@@ -1,0 +1,30 @@
+TOUCHCAST - END-USER LICENSE AGREEMENT & LOCAL PRIVACY NOTICE
+Version 1.0.0
+
+1. LICENSE GRANT & FREE DISTRIBUTION
+TouchCast is licensed under the MIT License (see LICENSE.txt) and applicable
+third-party open-source licenses (see THIRD_PARTY_NOTICES.txt). You are
+granted a worldwide, royalty-free, non-exclusive license to install, run,
+copy, share, and redistribute TouchCast in binary or source form for personal
+or commercial use, provided that LICENSE.txt, this EULA.txt, and
+THIRD_PARTY_NOTICES.txt remain included with distributions.
+
+2. 100% LOCAL WI-FI / LAN OPERATION & ZERO TELEMETRY
+TouchCast mirrors your Windows display and receives touch/keyboard control
+events strictly over your local network (Wi-Fi or local hotspot) between your
+computer and your phone. TouchCast does NOT connect to external cloud servers,
+does NOT collect analytics or telemetry, and does NOT save screen recordings
+or keystrokes to disk.
+
+3. SECURITY & AUTHORIZED USE
+You are responsible for keeping your pairing PIN private and only using
+TouchCast on trusted networks and devices that you own or are authorized to
+control. Enabling the 4-digit pairing PIN (enabled by default) protects your
+desktop from unauthorized access on shared networks.
+
+4. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM THE USE OR INABILITY TO USE THE SOFTWARE.

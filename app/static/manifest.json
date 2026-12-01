@@ -1,0 +1,10 @@
+{
+  "name": "TouchCast Remote Display",
+  "short_name": "TouchCast",
+  "description": "Real-time laptop display mirror and touch remote control",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14"
+}

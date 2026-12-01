@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TouchCast Host Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, #070b14 60%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .grid {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .qr-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+    }
+    .qr-box img {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+    .qr-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+    }
+    .info h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      align-items: center;
+    }
+    .label { color: var(--muted); font-weight: 600; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      word-break: break-all;
+      color: #bae6fd;
+    }
+    .pin-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--success);
+    }
+    .mon-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+    }
+    .clients {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.5);
+      font-size: 13px;
+    }
+    .gestures {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="qr-box">
+      <img id="qrImg" src="/api/qr.svg" alt="QR Code to connect phone" />
+      <div class="qr-caption">Point phone camera to scan &amp; mirror instantly</div>
+    </div>
+    <div class="info">
+      <h1 id="compName">TouchCast Host</h1>
+      <p class="sub">Keep phone and laptop on the same Wi-Fi network (or phone USB/Wi-Fi hotspot).</p>
+
+      <div class="kv">
+        <div class="label">Phone URL</div>
+        <div id="pairUrl" class="code">Loading…</div>
+
+        <div class="label">Pairing PIN</div>
+        <div id="pinVal" class="pin-val">----</div>
+
+        <div class="label">Active Display</div>
+        <div id="monRow" class="mon-row"></div>
+      </div>
+
+      <div id="clientsBox" class="clients">No phone connected yet. Scan the QR code to start.</div>
+
+      <div class="gestures">
+        <strong>Phone Touch Controls:</strong>
+        Single Tap = Left Click &nbsp;|&nbsp;
+        Double Tap = Double Click &nbsp;|&nbsp;
+        Long Press / 2-Finger Tap = Right Click &nbsp;|&nbsp;
+        1-Finger Drag = Drag &amp; Drop &nbsp;|&nbsp;
+        2-Finger Slide = Scroll &nbsp;|&nbsp;
+        Pinch = Zoom
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function refreshHost() {
+      try {
+        const res = await fetch("/api/host-info");
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById("compName").textContent = `${data.computer_name} · TouchCast`;
+        document.getElementById("pairUrl").textContent = data.pair_url;
+        document.getElementById("pinVal").textContent = data.require_pin ? data.pin : "OFF";
+
+        const monRow = document.getElementById("monRow");
+        monRow.innerHTML = "";
+        for (const m of data.monitors || []) {
+          const btn = document.createElement("button");
+          btn.className = "btn" + (m.index === data.default_monitor ? " active" : "");
+          btn.textContent = m.label;
+          btn.onclick = async () => {
+            await fetch("/api/host-monitor", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ monitor: m.index }),
+            });
+            refreshHost();
+          };
+          monRow.appendChild(btn);
+        }
+
+        const clientsBox = document.getElementById("clientsBox");
+        const clients = data.connected_clients || [];
+        if (clients.length === 0) {
+          clientsBox.textContent = "No phone connected yet. Scan the QR code on your phone camera.";
+        } else {
+          clientsBox.innerHTML = clients
+            .map((c) => `Connected: <strong>${c.remote}</strong> (Display ${c.monitor}, ${c.preset}, ${c.connected_s}s)`)
+            .join("<br>");
+        }
+      } catch (_e) {}
+    }
+    refreshHost();
+    setInterval(refreshHost, 2000);
+  </script>
+</body>
+</html>
